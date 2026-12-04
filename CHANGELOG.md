@@ -16,6 +16,10 @@ shows the page in both languages. `changelog.py` parses this file for the site a
 
 ## [Unreleased]
 
+### Security
+- We updated a component the service relies on. It closes known security issues. Nothing changes for you.
+  - RU: Мы обновили компонент, на котором работает сервис. Это закрывает известные уязвимости. Для вас ничего не меняется.
+
 ## [0.71.0] - 2026-12-03
 
 ### Security
