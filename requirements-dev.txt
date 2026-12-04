@@ -404,7 +404,6 @@ fastapi==0.165.0 \
     # via
     #   -c requirements.txt
     #   -r requirements.in
-    #   sentry-sdk
 google-auth==2.63.2 \
     --hash=sha256:8852a13253101ef232337e143f1b1cf6d8e8c7b6c445bf72c08ed982063f1708 \
     --hash=sha256:e9617f32e8483af38e8b01391ad0757b82d4b6208622c029285dbc3b050141c4
@@ -1168,9 +1167,9 @@ rpds-py==2026.6.3 \
     #   -c requirements.txt
     #   jsonschema
     #   referencing
-sentry-sdk==2.77.0 \
-    --hash=sha256:23ae3aa73b440ad45f335a7e10218df73dce1a951d6e2743da7a03ad1f173870 \
-    --hash=sha256:994e09dc433129323511c424c31f6f1a3c7ae2950c7b224d3cdea85d7b20d11e
+sentry-sdk==3.0.2 \
+    --hash=sha256:28d9a54cfd3a278618ebb883c1eb93957505f0688d4c15c8ffc9c56ec3bc7c19 \
+    --hash=sha256:373f0a15aec8faccfac73bc5e2936224b3ed0802d4316065d418ff3898b9a2da
     # via
     #   -c requirements.txt
     #   -r requirements.in

@@ -1,5 +1,6 @@
 """Sentry включается только с DSN; релиз и окружение — из env Cloud Run; секреты в события не попадают."""
 import json
+import logging
 
 import pytest
 import sentry_sdk
@@ -27,10 +28,14 @@ def test_enabled_on_cloud_run(monkeypatch):
     kw = calls[0]
     assert (kw["dsn"], kw["release"], kw["environment"], kw["traces_sample_rate"]) == \
            ("https://key@example.ingest.sentry.io/1", "gtd@0.3.0", "production", 0.1)
-    # PII по умолчанию выключен; явный send_default_pii устарел в sentry-sdk 2.72 (DeprecationWarning)
-    assert "send_default_pii" not in kw and "data_collection" not in kw
+    # sentry-sdk 3: что уходит, задаёт data_collection; по умолчанию SDK собирает пользователя, cookie и т.д.
+    dc = kw["data_collection"]
+    assert dc["user_info"] is False and dc["cookies"] == {"mode": "off"} and dc["http_bodies"] == []
     # данные пользователей не уходят: ни локальные переменные, ни тела запросов
-    assert kw["include_local_variables"] is False and kw["max_request_body_size"] == "never"
+    assert dc["stack_frame_variables"] is False and kw["max_request_body_size"] == "never"
+    # log.exception остаётся событием Sentry, а Sentry Logs не шлём
+    (logging_integration,) = kw["integrations"]
+    assert logging_integration._event_handler.level == logging.ERROR and logging_integration._logs_handler is None
     assert kw["before_breadcrumb"]({"category": "httpx", "message": "x"}, None) is None
 
 
@@ -72,7 +77,11 @@ class Captured(sentry_sdk.transport.Transport):
         self.events = []
 
     def capture_envelope(self, envelope):
-        self.events += [i.payload.json for i in envelope.items if i.type in ("event", "transaction")]
+        for i in envelope.items:
+            if i.type == "event":
+                self.events.append(i.payload.json)
+            elif i.type == "span":  # sentry-sdk 3: трейсы — спаны пачками, а не транзакции
+                self.events += [{**sp, "type": "span"} for sp in i.payload.json["items"]]
 
 
 @pytest.fixture
@@ -85,7 +94,7 @@ def sentry_events(monkeypatch):
     monkeypatch.setattr(A, "CRON_SECRET", "cron-s3cret-value")
     monkeypatch.setattr(A, "TOKEN", "1234567890:AAH-abcdefghijklmnopqrstuvwxyz_0123")
     assert A.init_sentry()
-    assert not sentry_sdk.get_client().should_send_default_pii()  # PII не уходит и без явного send_default_pii
+    assert sentry_sdk.get_client().options["data_collection"]["user_info"] is False  # PII не уходит
     yield transport.events
     sentry_sdk.get_client().close()
     sentry_sdk.get_global_scope().set_client(None)
@@ -108,7 +117,7 @@ def test_error_event_has_no_secrets(sentry_events, monkeypatch):
                         "X-Forwarded-For": CLIENT_IP, "User-Agent": "pytest-agent"})
     assert r.status_code == 500
     sentry_sdk.flush()
-    errors = [e for e in sentry_events if e.get("type") != "transaction"]
+    errors = [e for e in sentry_events if e.get("type") != "span"]
     assert errors, sentry_events
     dump = json.dumps(sentry_events)
     for s in SECRETS + (A.webhook_secret(),):
@@ -124,8 +133,10 @@ def test_error_event_has_no_secrets(sentry_events, monkeypatch):
 def test_transaction_has_no_login_token(sentry_events):
     TestClient(A.app, cookies={"sid": COOKIE}).get(f"/auth?t={LOGIN_TOKEN}", follow_redirects=False)
     sentry_sdk.flush()
-    tx = [e for e in sentry_events if e.get("type") == "transaction"]
-    assert tx and tx[0]["request"]["query_string"] == "t=[Filtered]"
+    spans = [e for e in sentry_events if e.get("type") == "span"]
+    assert spans, sentry_events
+    queries = [a["value"] for sp in spans for k, a in sp.get("attributes", {}).items() if k.endswith("query")]
+    assert queries and all(q == "t=[Filtered]" for q in queries), queries
     dump = json.dumps(sentry_events)
     assert LOGIN_TOKEN not in dump and COOKIE not in dump
 

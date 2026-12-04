@@ -21,6 +21,7 @@ from zoneinfo import ZoneInfo
 
 import httpx
 import sentry_sdk
+from sentry_sdk.integrations.logging import LoggingIntegration
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 from fastapi import Depends, FastAPI, HTTPException, Request
@@ -137,12 +138,15 @@ def init_sentry() -> bool:
     sentry_sdk.init(dsn=SENTRY_DSN, release=os.getenv("SENTRY_RELEASE") or None,
                     environment="production" if os.getenv("K_SERVICE") else "development",
                     traces_sample_rate=0.1,
-                    # send_default_pii не задаём: с sentry-sdk 2.72 он устарел (DeprecationWarning), а без него SDK
-                    # и так не шлёт PII — как при send_default_pii=False (тест test_sentry: should_send_default_pii).
-                    # Данные пользователей в Sentry не уходят: ни локальные переменные кадров (там бывают
-                    # названия задач), ни тела запросов; токен бота вычищается из всего, что осталось
-                    include_local_variables=False, max_request_body_size="never",
-                    before_send=sentry_scrub, before_send_transaction=sentry_scrub,
+                    # sentry-sdk 3: что собирать, задаёт data_collection (send_default_pii и include_local_variables
+                    # убраны). По умолчанию SDK берёт пользователя, cookie, заголовки, query и тела — здесь всё это
+                    # выключено или сужено. Данные пользователей в Sentry не уходят: ни локальные переменные кадров
+                    # (там бывают названия задач), ни тела запросов; токен бота вычищается из всего, что осталось
+                    data_collection=SENTRY_DATA_COLLECTION, max_request_body_size="never",
+                    # Как в 2.x: log.exception и log.error — события Sentry; Sentry Logs (новое в 3.x, по умолчанию
+                    # с INFO) не шлём — в логах бывают тексты задач
+                    integrations=[LoggingIntegration(level=None, event_level=logging.ERROR)],
+                    before_send=sentry_scrub, before_send_span=sentry_scrub_span,
                     before_breadcrumb=lambda crumb, hint: None if crumb.get("category") in ("httpx", "httplib") else sentry_scrub(crumb, hint))
     return True
 
@@ -155,6 +159,15 @@ QUERY_RE = re.compile(r"([?&][^=&#\s\"'?]+=)[^&#\s\"']+")
 SENTRY_HEADERS = {"host", "user-agent", "accept", "accept-language", "content-type", "content-length",
                   "origin", "referer"}
 FILTERED = "[Filtered]"
+SENTRY_DATA_COLLECTION = {
+    "user_info": False,
+    "cookies": {"mode": "off"},
+    "http_headers": {"request": {"mode": "allowlist", "terms": sorted(SENTRY_HEADERS)}},
+    "http_bodies": [],
+    "url_query_params": {"mode": "allowlist", "terms": []},  # имена параметров остаются, значения — [Filtered]
+    "stack_frame_variables": False,
+    "database_query_data": False,
+}
 
 
 def sentry_scrub(event, hint=None):
@@ -180,12 +193,24 @@ def sentry_scrub(event, hint=None):
         for k in ("cookies", "env", "data"):
             req.pop(k, None)
         if req.get("query_string"):
-            qs = req["query_string"]
-            req["query_string"] = "&".join(p.split("=", 1)[0] + "=" + FILTERED for p in qs.split("&") if p) \
-                if isinstance(qs, str) else FILTERED
+            req["query_string"] = _filter_query(req["query_string"])
         if isinstance(req.get("headers"), dict):
             req["headers"] = {k: v for k, v in req["headers"].items() if k.lower() in SENTRY_HEADERS}
     return event
+
+
+def _filter_query(qs):
+    return "&".join(p.split("=", 1)[0] + "=" + FILTERED for p in qs.split("&") if p) if isinstance(qs, str) else FILTERED
+
+
+def sentry_scrub_span(span, hint=None):
+    """sentry-sdk 3 шлёт трейсы спанами, а не транзакциями: та же чистка для имени и атрибутов спана, а значения
+    query (url.query, http.query) — в [Filtered]. Спан SDK отбросить не даёт, только изменить."""
+    span = sentry_scrub(span, hint)
+    attrs = span.get("attributes")
+    if isinstance(attrs, dict):
+        span["attributes"] = {k: _filter_query(v) if k.lower().endswith("query") and v else v for k, v in attrs.items()}
+    return span
 
 
 init_sentry()

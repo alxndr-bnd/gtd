@@ -16,6 +16,10 @@ shows the page in both languages. `changelog.py` parses this file for the site a
 
 ## [Unreleased]
 
+### Changed
+- Behind-the-scenes: we moved error reporting to a new version of its library and kept your data out of the reports. Nothing changes for you.
+  - RU: Внутреннее: мы перевели отчёты об ошибках на новую версию библиотеки и по-прежнему не передаём в них ваши данные. Для вас ничего не меняется.
+
 ## [0.72.0] - 2026-12-04
 
 ### Security
