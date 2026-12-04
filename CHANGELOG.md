@@ -16,6 +16,8 @@ shows the page in both languages. `changelog.py` parses this file for the site a
 
 ## [Unreleased]
 
+## [0.72.0] - 2026-12-04
+
 ### Security
 - We updated a component the service relies on. It closes known security issues. Nothing changes for you.
   - RU: Мы обновили компонент, на котором работает сервис. Это закрывает известные уязвимости. Для вас ничего не меняется.
@@ -655,7 +657,8 @@ shows the page in both languages. `changelog.py` parses this file for the site a
 - Sign in with Google, a one-time email code or Telegram; methods with the same email share one account.
   - RU: Вход через Google, одноразовый код на почту или Telegram; способы входа с одной почтой — один аккаунт.
 
-[Unreleased]: https://github.com/alxndr-bnd/gtd/compare/v0.71.0...HEAD
+[Unreleased]: https://github.com/alxndr-bnd/gtd/compare/v0.72.0...HEAD
+[0.72.0]: https://github.com/alxndr-bnd/gtd/compare/v0.71.0...v0.72.0
 [0.71.0]: https://github.com/alxndr-bnd/gtd/compare/v0.70.0...v0.71.0
 [0.70.0]: https://github.com/alxndr-bnd/gtd/compare/v0.69.0...v0.70.0
 [0.69.0]: https://github.com/alxndr-bnd/gtd/compare/v0.68.0...v0.69.0
