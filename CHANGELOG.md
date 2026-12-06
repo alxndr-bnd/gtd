@@ -16,6 +16,10 @@ shows the page in both languages. `changelog.py` parses this file for the site a
 
 ## [Unreleased]
 
+### Security
+- Security updates: newer versions of the HTTP and certificate libraries and a fresh Python base image. Nothing changes for you.
+  - RU: Обновления безопасности: новые версии библиотек HTTP и сертификатов и свежий базовый образ Python. Для вас ничего не меняется.
+
 ## [0.73.0] - 2026-12-06
 
 ### Changed
