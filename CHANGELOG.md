@@ -16,6 +16,8 @@ shows the page in both languages. `changelog.py` parses this file for the site a
 
 ## [Unreleased]
 
+## [0.74.0] - 2026-12-06
+
 ### Security
 - Security updates: newer versions of the HTTP and certificate libraries and a fresh Python base image. Nothing changes for you.
   - RU: Обновления безопасности: новые версии библиотек HTTP и сертификатов и свежий базовый образ Python. Для вас ничего не меняется.
@@ -667,7 +669,8 @@ shows the page in both languages. `changelog.py` parses this file for the site a
 - Sign in with Google, a one-time email code or Telegram; methods with the same email share one account.
   - RU: Вход через Google, одноразовый код на почту или Telegram; способы входа с одной почтой — один аккаунт.
 
-[Unreleased]: https://github.com/alxndr-bnd/gtd/compare/v0.73.0...HEAD
+[Unreleased]: https://github.com/alxndr-bnd/gtd/compare/v0.74.0...HEAD
+[0.74.0]: https://github.com/alxndr-bnd/gtd/compare/v0.73.0...v0.74.0
 [0.73.0]: https://github.com/alxndr-bnd/gtd/compare/v0.72.0...v0.73.0
 [0.72.0]: https://github.com/alxndr-bnd/gtd/compare/v0.71.0...v0.72.0
 [0.71.0]: https://github.com/alxndr-bnd/gtd/compare/v0.70.0...v0.71.0
