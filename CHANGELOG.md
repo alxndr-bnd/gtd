@@ -16,6 +16,8 @@ shows the page in both languages. `changelog.py` parses this file for the site a
 
 ## [Unreleased]
 
+## [0.75.0] - 2026-12-10
+
 ### Security
 - Behind-the-scenes: the image cleanup job now refuses to send its access token anywhere but Google's own services. Nothing changes for you.
   - RU: Внутреннее: задача очистки образов теперь отправляет свой токен доступа только в сервисы Google. Для вас ничего не меняется.
@@ -673,7 +675,8 @@ shows the page in both languages. `changelog.py` parses this file for the site a
 - Sign in with Google, a one-time email code or Telegram; methods with the same email share one account.
   - RU: Вход через Google, одноразовый код на почту или Telegram; способы входа с одной почтой — один аккаунт.
 
-[Unreleased]: https://github.com/alxndr-bnd/gtd/compare/v0.74.0...HEAD
+[Unreleased]: https://github.com/alxndr-bnd/gtd/compare/v0.75.0...HEAD
+[0.75.0]: https://github.com/alxndr-bnd/gtd/compare/v0.74.0...v0.75.0
 [0.74.0]: https://github.com/alxndr-bnd/gtd/compare/v0.73.0...v0.74.0
 [0.73.0]: https://github.com/alxndr-bnd/gtd/compare/v0.72.0...v0.73.0
 [0.72.0]: https://github.com/alxndr-bnd/gtd/compare/v0.71.0...v0.72.0
