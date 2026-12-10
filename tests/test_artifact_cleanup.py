@@ -324,3 +324,23 @@ def test_workflow_runs_weekly_and_by_hand_with_least_permissions():
     run = next(s["run"] for s in steps if "cleanup.py" in s.get("run", ""))
     for repo in ("django-app", "gtd", "javi", "planning-poker", "tickets-booking", "cloud-run-source-deploy"):
         assert f"--repo {repo}" in run
+
+
+# ------------------------------------------------------------- the token goes only to Google APIs
+@pytest.mark.parametrize("url", [
+    "http://artifactregistry.googleapis.com/v1/x",
+    "https://evil.example/v1",
+    "https://artifactregistry.googleapis.com.evil.example/v1",
+    "file:///etc/passwd",
+])
+def test_api_refuses_a_url_outside_the_google_apis(url):
+    api = C.Api(token_command=("false",))
+    with pytest.raises(ValueError, match="refusing"):
+        api.request("GET", url)
+
+
+@pytest.mark.parametrize("host", [
+    "artifactregistry.googleapis.com", "run.googleapis.com", "europe-west1-docker.pkg.dev",
+])
+def test_api_hosts_in_use_are_allowed(host):
+    assert C._ALLOWED_HOST.fullmatch(host)

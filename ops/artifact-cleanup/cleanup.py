@@ -50,6 +50,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 
 AR = "https://artifactregistry.googleapis.com/v1"
+# Hosts Api.request may send the token to: the APIs above and regional Docker registries.
+_ALLOWED_HOST = re.compile(r"(artifactregistry|run)\.googleapis\.com|[a-z0-9-]+-docker\.pkg\.dev")
 RUN = "https://run.googleapis.com"
 DEFAULT_PROTECTED_TAGS = ("buildcache", "latest")
 INDEX_TYPES = ("application/vnd.oci.image.index.v1+json",
@@ -283,6 +285,11 @@ class Api:
         return self._token
 
     def request(self, method: str, url: str, headers: dict | None = None) -> dict:
+        # The bearer token goes only to the Google APIs this script calls (Aikido SAST, SSRF):
+        # https and an allowlisted host, whatever a listing returned.
+        parts = urllib.parse.urlsplit(url)
+        if parts.scheme != "https" or not _ALLOWED_HOST.fullmatch(parts.hostname or ""):
+            raise ValueError(f"refusing to call {parts.scheme}://{parts.hostname}")
         for attempt in range(4):
             req = urllib.request.Request(url, method=method,
                                          headers={"Authorization": f"Bearer {self._auth()}", **(headers or {})})

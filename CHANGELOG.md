@@ -16,6 +16,10 @@ shows the page in both languages. `changelog.py` parses this file for the site a
 
 ## [Unreleased]
 
+### Security
+- Behind-the-scenes: the image cleanup job now refuses to send its access token anywhere but Google's own services. Nothing changes for you.
+  - RU: Внутреннее: задача очистки образов теперь отправляет свой токен доступа только в сервисы Google. Для вас ничего не меняется.
+
 ## [0.74.0] - 2026-12-06
 
 ### Security
