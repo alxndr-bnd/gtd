@@ -1,10 +1,10 @@
 # Прямые зависимости приложения. Версии не здесь, а в замке requirements.txt (с хешами, SERBITO-339):
 # правка этого файла → пересобрать замок (README, «Dependencies»).
-fastapi>=0.165.1
+fastapi>=0.167.0
 uvicorn[standard]>=0.54.0
 httpx>=0.29.0
 psycopg[binary]>=3.3.6
-psycopg-pool>=3.3.3
+psycopg-pool>=3.3.4
 sentry-sdk[fastapi]>=3.0.2
 # MCP-сервер на /mcp для AI-ассистентов (SERBITO-375). API 2.x: FastMCP там называется MCPServer
 mcp>=2.3.0,<3
