@@ -16,6 +16,10 @@ shows the page in both languages. `changelog.py` parses this file for the site a
 
 ## [Unreleased]
 
+### Security
+- Security update: a newer version of the web framework behind the service. It closes known security issues. Nothing changes for you.
+  - RU: Обновление безопасности: новая версия веб-фреймворка, на котором работает сервис. Это закрывает известные уязвимости. Для вас ничего не меняется.
+
 ## [0.75.0] - 2026-12-10
 
 ### Security
