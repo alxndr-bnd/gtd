@@ -16,6 +16,8 @@ shows the page in both languages. `changelog.py` parses this file for the site a
 
 ## [Unreleased]
 
+## [0.76.0] - 2026-12-22
+
 ### Security
 - Security update: a newer version of the web framework behind the service. It closes known security issues. Nothing changes for you.
   - RU: Обновление безопасности: новая версия веб-фреймворка, на котором работает сервис. Это закрывает известные уязвимости. Для вас ничего не меняется.
@@ -679,7 +681,8 @@ shows the page in both languages. `changelog.py` parses this file for the site a
 - Sign in with Google, a one-time email code or Telegram; methods with the same email share one account.
   - RU: Вход через Google, одноразовый код на почту или Telegram; способы входа с одной почтой — один аккаунт.
 
-[Unreleased]: https://github.com/alxndr-bnd/gtd/compare/v0.75.0...HEAD
+[Unreleased]: https://github.com/alxndr-bnd/gtd/compare/v0.76.0...HEAD
+[0.76.0]: https://github.com/alxndr-bnd/gtd/compare/v0.75.0...v0.76.0
 [0.75.0]: https://github.com/alxndr-bnd/gtd/compare/v0.74.0...v0.75.0
 [0.74.0]: https://github.com/alxndr-bnd/gtd/compare/v0.73.0...v0.74.0
 [0.73.0]: https://github.com/alxndr-bnd/gtd/compare/v0.72.0...v0.73.0
