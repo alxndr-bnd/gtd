@@ -16,6 +16,8 @@ shows the page in both languages. `changelog.py` parses this file for the site a
 
 ## [Unreleased]
 
+## [0.77.0] - 2026-12-24
+
 ### Security
 - Security update: newer versions of the libraries that handle form uploads and live connections. They close known security issues. Nothing changes for you.
   - RU: Обновление безопасности: новые версии библиотек, которые обрабатывают отправку форм и живые соединения. Это закрывает известные уязвимости. Для вас ничего не меняется.
@@ -685,7 +687,8 @@ shows the page in both languages. `changelog.py` parses this file for the site a
 - Sign in with Google, a one-time email code or Telegram; methods with the same email share one account.
   - RU: Вход через Google, одноразовый код на почту или Telegram; способы входа с одной почтой — один аккаунт.
 
-[Unreleased]: https://github.com/alxndr-bnd/gtd/compare/v0.76.0...HEAD
+[Unreleased]: https://github.com/alxndr-bnd/gtd/compare/v0.77.0...HEAD
+[0.77.0]: https://github.com/alxndr-bnd/gtd/compare/v0.76.0...v0.77.0
 [0.76.0]: https://github.com/alxndr-bnd/gtd/compare/v0.75.0...v0.76.0
 [0.75.0]: https://github.com/alxndr-bnd/gtd/compare/v0.74.0...v0.75.0
 [0.74.0]: https://github.com/alxndr-bnd/gtd/compare/v0.73.0...v0.74.0
