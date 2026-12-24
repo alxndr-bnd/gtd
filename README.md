@@ -187,6 +187,8 @@ scripts/lock.sh --upgrade                  # all packages
 
 - CI fails if the lock does not match `requirements*.in`.
 - Dependabot opens weekly PRs for the lock (ecosystem `uv`), the base image digest and the actions.
+- A package with extras takes two lines in `requirements.in`: `uvicorn>=0.58.0` and `uvicorn[standard]`. With the
+  bound on the extras line, Dependabot updates only one of the two locks and its PR fails.
 - The base image is pinned as `python:3.14-slim@sha256:…`. Dependabot bumps the digest. The deploy still runs
   `apt-get upgrade` once a day, so Debian security fixes do not wait for a new digest. A new Python minor version
   is a manual change: the `FROM` tag and `--python-version` in `scripts/lock.sh`.

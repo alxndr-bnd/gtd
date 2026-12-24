@@ -52,6 +52,14 @@ def test_dev_lock_uses_the_same_versions_as_the_image():
     assert {p: version(b) for p, b in prod.items()} == {p: version(dev[p]) for p in prod}
 
 
+def test_version_bound_and_extras_are_separate_lines():
+    """SERBITO-655: для uvicorn[standard]>=X Dependabot обновлял только requirements.txt, и каждый такой PR падал.
+    Граница версии стоит на строке без extras — такие пакеты (fastapi) он обновляет в обоих замках."""
+    for name in ("requirements.in", "requirements-dev.in"):
+        for line in (ROOT / name).read_text(encoding="utf-8").splitlines():
+            assert not re.match(r"[A-Za-z0-9._-]+\[[^\]]+\]\s*[<>=~!]", line), (name, line)
+
+
 def test_image_copies_every_root_module():
     """Каждый .py из корня репо попадает в образ. Иначе контейнер падает на импорте (v0.29.0: забыли oauth.py)."""
     copy = re.search(r"^COPY app\.py .*$", DOCKERFILE, re.M).group(0).split()[1:-1]

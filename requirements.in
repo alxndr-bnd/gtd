@@ -1,12 +1,18 @@
 # Прямые зависимости приложения. Версии не здесь, а в замке requirements.txt (с хешами, SERBITO-339):
 # правка этого файла → пересобрать замок (README, «Dependencies»).
+# Пакет с extras — двумя строками: граница версии отдельно, extras отдельно (SERBITO-655). Для строки
+# вида uvicorn[standard]>=… Dependabot правит только requirements.txt, и CI падает на requirements-dev.txt.
 fastapi>=0.168.3
-uvicorn[standard]>=0.54.0
+uvicorn>=0.58.0
+uvicorn[standard]
 httpx>=0.29.0
-psycopg[binary]>=3.3.6
+psycopg>=3.3.6
+psycopg[binary]
 psycopg-pool>=3.3.4
-sentry-sdk[fastapi]>=3.0.2
+sentry-sdk>=3.1.0
+sentry-sdk[fastapi]
 # MCP-сервер на /mcp для AI-ассистентов (SERBITO-375). API 2.x: FastMCP там называется MCPServer
 mcp>=2.3.0,<3
 # Проверка OIDC ID-токена Cloud Scheduler на /tasks/reminders (SERBITO-363); [requests] — транспорт за ключами Google
-google-auth[requests]>=2.62.0
+google-auth>=2.63.7
+google-auth[requests]
