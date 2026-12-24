@@ -16,6 +16,10 @@ shows the page in both languages. `changelog.py` parses this file for the site a
 
 ## [Unreleased]
 
+### Security
+- Security update: newer versions of the libraries that handle form uploads and live connections. They close known security issues. Nothing changes for you.
+  - RU: Обновление безопасности: новые версии библиотек, которые обрабатывают отправку форм и живые соединения. Это закрывает известные уязвимости. Для вас ничего не меняется.
+
 ## [0.76.0] - 2026-12-22
 
 ### Security
