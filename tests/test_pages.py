@@ -92,7 +92,7 @@ def test_public_page_seo_tags(client, path, lang):
     assert TM[lang] in h and 'href="https://gettingthingsdone.com"' in h
     assert ("Другие проекты" if lang == "ru" else "Other projects") in h
     for name, url, ru, en in P.PRODUCTS:
-        assert f'href="{P.product_href(name, url)}"' in h
+        assert f'href="{P.product_href(name, url, lang)}"' in h
         assert (ru if lang == "ru" else en) in h
     assert 'href="https://www.linkedin.com/company/nohandoff/">No Handoff</a>' in h
     assert ("Сделано" if lang == "ru" else "Made by") in h
@@ -844,10 +844,16 @@ def test_free_gtd_apps_lists_five_apps_with_sources(client):
 
 def test_footer_javi_link_has_its_own_campaign():
     """SERBITO-598: Javi — своя кампания crosslink/javi, остальные проекты — общее кросс-промо."""
-    assert P.product_href("Javi", "https://javi.serbito.rs/") == (
+    assert P.product_href("Javi", "https://javi.serbito.rs/", "en") == (
         "https://javi.serbito.rs/?utm_source=gtd&utm_medium=crosslink&utm_campaign=javi&utm_content=footer")
-    assert P.product_href("Serbito", "https://serbito.rs/") == (
+    assert P.product_href("Serbito", "https://serbito.rs/", "en") == (
         "https://serbito.rs/?utm_source=gtd&utm_medium=crosspromo&utm_campaign=footer")
+
+
+def test_footer_autoelektricar_link_is_clean_and_in_the_page_language(client):
+    """Автоэлектрик: страница на языке сайта и адрес без UTM — тот, что у неё в canonical."""
+    for path, href in (("/", "https://autoelektricar.serbito.rs/ru"), ("/en/", "https://autoelektricar.serbito.rs/en")):
+        assert f'<a href="{href}">Autoelektričar</a>' in client.get(path).text
 
 
 # ── Внутренние ссылки на неиндексированные EN-страницы (SERBITO-558, SERBITO-559) ──

@@ -16,6 +16,10 @@ shows the page in both languages. `changelog.py` parses this file for the site a
 
 ## [Unreleased]
 
+### Added
+- "Other projects" at the bottom of the page has a new link: Autoelektričar, car diagnostics and an auto electrician in Novi Sad.
+  - RU: В «Других проектах» внизу страницы новая ссылка: Autoelektričar — диагностика машин и автоэлектрик в Нови-Саде.
+
 ## [0.77.0] - 2026-12-24
 
 ### Security

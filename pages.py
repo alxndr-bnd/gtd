@@ -80,15 +80,23 @@ PRODUCTS = [
     ("Javi", "https://javi.serbito.rs/",
      "Viber и SMS о доставке для магазинов в Сербии", "Viber and SMS delivery updates for shops in Serbia"),
     ("Serbito", "https://serbito.rs/", "Объявления в Сербии", "Classifieds in Serbia"),
+    ("Autoelektričar", "https://autoelektricar.serbito.rs/",
+     "Диагностика машин и автоэлектрик в Нови-Саде", "Car diagnostics and auto electrician in Novi Sad"),
 ]
 FOOTER_UTM = "?utm_source=gtd&utm_medium=crosspromo&utm_campaign=footer"
 # Javi набирает первые магазины пассивной воронкой (SERBITO-598): у его ссылок своя кампания, чтобы GA
 # видел переходы из gtd отдельно от общего кросс-промо
 PRODUCT_UTM = {"Javi": "?utm_source=gtd&utm_medium=crosslink&utm_campaign=javi&utm_content=footer"}
 
+# У автоэлектрика — своя страница на каждый язык и без UTM: его аналитика их не читает, а Google должен найти
+# сразу основной адрес страницы (canonical), а не копию с параметрами
+PRODUCT_LANG_PATH = {"Autoelektričar": {"ru": "ru", "en": "en"}}
 
-def product_href(name: str, url: str) -> str:
-    """Ссылка на другой проект No Handoff из подвала — с UTM этого проекта."""
+
+def product_href(name: str, url: str, lang: str) -> str:
+    """Ссылка на другой проект No Handoff из подвала: страница на языке lang, если она есть, иначе с UTM проекта."""
+    if name in PRODUCT_LANG_PATH:
+        return url + PRODUCT_LANG_PATH[name][lang]
     return url + PRODUCT_UTM.get(name, FOOTER_UTM)
 
 T = {
@@ -453,7 +461,7 @@ def footer(lang: str, consent: bool = False) -> str:
     """Другие проекты No Handoff, открытый код, подпись и оговорка о товарном знаке — на всех публичных страницах.
     consent — задан GA: тогда и ссылка «Настройки cookie»."""
     t, i = T[lang], 2 if lang == "ru" else 3
-    items = "".join(f'<li><a href="{product_href(p[0], p[1])}">{p[0]}</a> — {p[i]}</li>' for p in PRODUCTS)
+    items = "".join(f'<li><a href="{product_href(p[0], p[1], lang)}">{p[0]}</a> — {p[i]}</li>' for p in PRODUCTS)
     contact = f' · <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>' if CONTACT_EMAIL else ""
     # Снова открыть баннер согласия (SERBITO-319); без JS — ссылка на раздел политики о cookie
     cookie = (f' · <a href="{PATHS[(lang, "privacy")]}#cookies" data-cc-open>{CONSENT[lang]["settings"]}</a>'
@@ -1649,8 +1657,8 @@ LANDING_TEXT = {
 списки, закроет задачу или проведёт Weekly Review. Адрес сервера и шаги подключения —
 <a href="/bot#claude">на странице бота</a>.</p>""",
            "who_h": "Кто делает Serbito GTD",
-           "who": """<p>Serbito GTD делает <a href="{org}">No Handoff</a>. Другие проекты No Handoff — Planning Poker, Javi
-и Serbito — перечислены внизу страницы. Права на код — у Alexander Bondarchuk, код открыт по лицензии MIT, её
+           "who": """<p>Serbito GTD делает <a href="{org}">No Handoff</a>. Другие проекты No Handoff — Planning Poker, Javi,
+Serbito и Autoelektričar — перечислены внизу страницы. Права на код — у Alexander Bondarchuk, код открыт по лицензии MIT, её
 текст лежит <a href="{license}">в репозитории на GitHub</a>. Первая версия вышла {first}, всего версий — {count}: всё, что
 менялось, есть на странице <a href="{changes}">«Что нового»</a>. Вопросы и идеи пишите
 в <a href="{issues}">Issues на GitHub</a>.</p>"""},
@@ -1668,8 +1676,8 @@ command: the app and PostgreSQL 17. Sign-in works by email, with Google or with 
 show your lists, complete a task or run the weekly review. The server address and the setup steps are
 <a href="/en/bot#claude">on the bot page</a>.</p>""",
            "who_h": "Who makes Serbito GTD",
-           "who": """<p>Serbito GTD is made by <a href="{org}">No Handoff</a>. Its other projects — Planning Poker, Javi and
-Serbito — are listed at the bottom of this page. The copyright holder is Alexander Bondarchuk, and the code is open
+           "who": """<p>Serbito GTD is made by <a href="{org}">No Handoff</a>. Its other projects — Planning Poker, Javi,
+Serbito and Autoelektričar — are listed at the bottom of this page. The copyright holder is Alexander Bondarchuk, and the code is open
 under the MIT license: the license text is <a href="{license}">in the GitHub repository</a>. The first version came out on
 {first}, and there have been {count} versions so far: every change is on the <a href="{changes}">What's new</a> page.
 Send questions and ideas to <a href="{issues}">GitHub Issues</a>.</p>"""},
