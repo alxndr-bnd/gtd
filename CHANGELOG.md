@@ -16,6 +16,8 @@ shows the page in both languages. `changelog.py` parses this file for the site a
 
 ## [Unreleased]
 
+## [0.78.0] - 2026-12-28
+
 ### Added
 - "Other projects" at the bottom of the page has a new link: Autoelektričar, car diagnostics and an auto electrician in Novi Sad.
   - RU: В «Других проектах» внизу страницы новая ссылка: Autoelektričar — диагностика машин и автоэлектрик в Нови-Саде.
@@ -691,7 +693,8 @@ shows the page in both languages. `changelog.py` parses this file for the site a
 - Sign in with Google, a one-time email code or Telegram; methods with the same email share one account.
   - RU: Вход через Google, одноразовый код на почту или Telegram; способы входа с одной почтой — один аккаунт.
 
-[Unreleased]: https://github.com/alxndr-bnd/gtd/compare/v0.77.0...HEAD
+[Unreleased]: https://github.com/alxndr-bnd/gtd/compare/v0.78.0...HEAD
+[0.78.0]: https://github.com/alxndr-bnd/gtd/compare/v0.77.0...v0.78.0
 [0.77.0]: https://github.com/alxndr-bnd/gtd/compare/v0.76.0...v0.77.0
 [0.76.0]: https://github.com/alxndr-bnd/gtd/compare/v0.75.0...v0.76.0
 [0.75.0]: https://github.com/alxndr-bnd/gtd/compare/v0.74.0...v0.75.0
