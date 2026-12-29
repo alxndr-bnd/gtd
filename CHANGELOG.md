@@ -16,6 +16,10 @@ shows the page in both languages. `changelog.py` parses this file for the site a
 
 ## [Unreleased]
 
+### Added
+- "Other projects" at the bottom of the page has a new link: Serbito Booking, online booking for small businesses.
+  - RU: В «Других проектах» внизу страницы новая ссылка: Serbito Booking — онлайн-запись клиентов для малого бизнеса.
+
 ## [0.78.0] - 2026-12-28
 
 ### Added

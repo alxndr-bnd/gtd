@@ -82,15 +82,17 @@ PRODUCTS = [
     ("Serbito", "https://serbito.rs/", "Объявления в Сербии", "Classifieds in Serbia"),
     ("Autoelektričar", "https://autoelektricar.serbito.rs/",
      "Диагностика машин и автоэлектрик в Нови-Саде", "Car diagnostics and auto electrician in Novi Sad"),
+    ("Serbito Booking", "https://booking.serbito.rs/",
+     "Онлайн-запись клиентов для малого бизнеса", "Online booking for small businesses"),
 ]
 FOOTER_UTM = "?utm_source=gtd&utm_medium=crosspromo&utm_campaign=footer"
 # Javi набирает первые магазины пассивной воронкой (SERBITO-598): у его ссылок своя кампания, чтобы GA
 # видел переходы из gtd отдельно от общего кросс-промо
 PRODUCT_UTM = {"Javi": "?utm_source=gtd&utm_medium=crosslink&utm_campaign=javi&utm_content=footer"}
 
-# У автоэлектрика — своя страница на каждый язык и без UTM: его аналитика их не читает, а Google должен найти
+# У автоэлектрика и записи — своя страница на каждый язык и без UTM: эти сайты их не читают, а Google должен найти
 # сразу основной адрес страницы (canonical), а не копию с параметрами
-PRODUCT_LANG_PATH = {"Autoelektričar": {"ru": "ru", "en": "en"}}
+PRODUCT_LANG_PATH = {name: {"ru": "ru", "en": "en"} for name in ("Autoelektričar", "Serbito Booking")}
 
 
 def product_href(name: str, url: str, lang: str) -> str:
@@ -1658,7 +1660,7 @@ LANDING_TEXT = {
 <a href="/bot#claude">на странице бота</a>.</p>""",
            "who_h": "Кто делает Serbito GTD",
            "who": """<p>Serbito GTD делает <a href="{org}">No Handoff</a>. Другие проекты No Handoff — Planning Poker, Javi,
-Serbito и Autoelektričar — перечислены внизу страницы. Права на код — у Alexander Bondarchuk, код открыт по лицензии MIT, её
+Serbito, Autoelektričar и Serbito Booking — перечислены внизу страницы. Права на код — у Alexander Bondarchuk, код открыт по лицензии MIT, её
 текст лежит <a href="{license}">в репозитории на GitHub</a>. Первая версия вышла {first}, всего версий — {count}: всё, что
 менялось, есть на странице <a href="{changes}">«Что нового»</a>. Вопросы и идеи пишите
 в <a href="{issues}">Issues на GitHub</a>.</p>"""},
@@ -1677,7 +1679,7 @@ show your lists, complete a task or run the weekly review. The server address an
 <a href="/en/bot#claude">on the bot page</a>.</p>""",
            "who_h": "Who makes Serbito GTD",
            "who": """<p>Serbito GTD is made by <a href="{org}">No Handoff</a>. Its other projects — Planning Poker, Javi,
-Serbito and Autoelektričar — are listed at the bottom of this page. The copyright holder is Alexander Bondarchuk, and the code is open
+Serbito, Autoelektričar and Serbito Booking — are listed at the bottom of this page. The copyright holder is Alexander Bondarchuk, and the code is open
 under the MIT license: the license text is <a href="{license}">in the GitHub repository</a>. The first version came out on
 {first}, and there have been {count} versions so far: every change is on the <a href="{changes}">What's new</a> page.
 Send questions and ideas to <a href="{issues}">GitHub Issues</a>.</p>"""},

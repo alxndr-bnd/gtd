@@ -850,10 +850,12 @@ def test_footer_javi_link_has_its_own_campaign():
         "https://serbito.rs/?utm_source=gtd&utm_medium=crosspromo&utm_campaign=footer")
 
 
-def test_footer_autoelektricar_link_is_clean_and_in_the_page_language(client):
-    """Автоэлектрик: страница на языке сайта и адрес без UTM — тот, что у неё в canonical."""
-    for path, href in (("/", "https://autoelektricar.serbito.rs/ru"), ("/en/", "https://autoelektricar.serbito.rs/en")):
-        assert f'<a href="{href}">Autoelektričar</a>' in client.get(path).text
+@pytest.mark.parametrize("name, site", [("Autoelektričar", "https://autoelektricar.serbito.rs/"),
+                                        ("Serbito Booking", "https://booking.serbito.rs/")])
+def test_footer_link_is_clean_and_in_the_page_language(client, name, site):
+    """Автоэлектрик и запись: страница на языке сайта и адрес без UTM — тот, что у неё в canonical."""
+    for path, lang in (("/", "ru"), ("/en/", "en")):
+        assert f'<a href="{site}{lang}">{name}</a>' in client.get(path).text
 
 
 # ── Внутренние ссылки на неиндексированные EN-страницы (SERBITO-558, SERBITO-559) ──
