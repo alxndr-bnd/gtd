@@ -16,6 +16,8 @@ shows the page in both languages. `changelog.py` parses this file for the site a
 
 ## [Unreleased]
 
+## [0.79.0] - 2026-12-29
+
 ### Added
 - "Other projects" at the bottom of the page has a new link: Serbito Booking, online booking for small businesses.
   - RU: В «Других проектах» внизу страницы новая ссылка: Serbito Booking — онлайн-запись клиентов для малого бизнеса.
@@ -697,7 +699,8 @@ shows the page in both languages. `changelog.py` parses this file for the site a
 - Sign in with Google, a one-time email code or Telegram; methods with the same email share one account.
   - RU: Вход через Google, одноразовый код на почту или Telegram; способы входа с одной почтой — один аккаунт.
 
-[Unreleased]: https://github.com/alxndr-bnd/gtd/compare/v0.78.0...HEAD
+[Unreleased]: https://github.com/alxndr-bnd/gtd/compare/v0.79.0...HEAD
+[0.79.0]: https://github.com/alxndr-bnd/gtd/compare/v0.78.0...v0.79.0
 [0.78.0]: https://github.com/alxndr-bnd/gtd/compare/v0.77.0...v0.78.0
 [0.77.0]: https://github.com/alxndr-bnd/gtd/compare/v0.76.0...v0.77.0
 [0.76.0]: https://github.com/alxndr-bnd/gtd/compare/v0.75.0...v0.76.0
